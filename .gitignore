@@ -1,0 +1,111 @@
+# =========================
+# Python basics
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+.venv4degen/
+env/
+.venvweb/
+
+# =========================
+# Python packaging / builds
+# =========================
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# NEVER commit wheels or compiled libs
+*.whl
+*.a
+*.o
+
+# =========================
+# PyTorch / CUDA / Mamba
+# =========================
+*.ckpt
+*.bin
+*.onnx
+
+# Compiled CUDA / C++ extensions
+**/*.cu.o
+**/*.cpp.o
+**/*.so
+**/*.pyd
+
+# Torch / Triton caches
+.cache/
+.torch/
+.triton/
+nv/
+cuda/
+
+# =========================
+# Training outputs
+# =========================
+runs/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/
+tb_logs/
+
+# Checkpoints & artifacts
+checkpoints/
+outputs/
+artifacts/
+results/
+
+# =========================
+# Data (CRITICAL)
+# =========================
+data/
+datasets/
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pt
+*.tar
+*.zip
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# IDEs / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS junk
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+*.key
+*.pem
+results.jsonl
+
+node_modules/
+dist/
