@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from PIL import Image
 import asyncio
 import traceback
+import yaml
 
 from backend.preprocessor import Preprocessor
 from backend.inference import InferenceEngine, InferenceException
@@ -20,8 +21,17 @@ from backend.inference import InferenceEngine, InferenceException
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("Embryogen-Backend")
 
-# ── JSONL Audit Log Path ───────────────────────────────────────────────────
-RESULTS_LOG = Path("/mnt/d/embryogen4d/results.jsonl")
+# ── Load Configuration ─────────────────────────────────────────────────────
+try:
+    with open("config.yaml", "r") as f:
+        config = yaml.safe_load(f)
+except Exception as e:
+    logger.error(f"Failed to load config.yaml: {e}")
+    config = {}
+
+# ── Paths from Config ──────────────────────────────────────────────────────
+RESULTS_LOG = Path(config.get("backend", {}).get("results_log", "D:/mnt/d/embryogen4d/results.jsonl"))
+WEIGHTS_PATH = config.get("backend", {}).get("weights_path", "D:/mnt/d/embryogen4d/models/checkpoints/best_model.pth")
 
 app = FastAPI(title="Embryogen Vision Mamba 4D Inference API")
 
@@ -50,8 +60,8 @@ class State:
 
 @app.on_event("startup")
 async def startup_event():
-    logger.info("Initializing preprocessor and inference engine...")
-    State.engine = InferenceEngine()
+    logger.info(f"Initializing preprocessor and inference engine with weights from {WEIGHTS_PATH}...")
+    State.engine = InferenceEngine(weights_path=WEIGHTS_PATH)
     State.preprocessor = Preprocessor()
     State.gpu_semaphore = asyncio.Semaphore(1)
     RESULTS_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -124,11 +134,11 @@ async def predict(
     files: List[UploadFile] = File(...),
     frame_index: int = Form(...)
 ):
-    # Soft validation: accept 1–7 focal planes (frontend pads to 7)
-    if len(files) < 1 or len(files) > 7:
+    # Strict validation: require exactly 7 focal planes for 4D volumetric analysis (no padding fallback)
+    if len(files) != 7:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"Expected 1–7 focal plane images, but received {len(files)}."
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Expected exactly 7 focal plane images, but received {len(files)}."
         )
 
     # Decode uploaded images
@@ -143,10 +153,6 @@ async def predict(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Invalid Image Format: {str(e)}"
         )
-
-    # Pad to 7 images if fewer received (duplicate last plane for missing ones)
-    while len(images) < 7:
-        images.append(images[-1])
 
     # Preprocessing
     try:
