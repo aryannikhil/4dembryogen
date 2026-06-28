@@ -28,8 +28,10 @@ class InferenceEngine:
             cls._instance._initialize(*args, **kwargs)
         return cls._instance
 
-    def _initialize(self, weights_path: str = "/mnt/d/embryogen4d/models/checkpoints/best_model.pth"):
-        self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    def _initialize(self, weights_path: str = "D:/mnt/d/embryogen4d/models/checkpoints/best_model.pth"):
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA is required for production inference engine.")
+        self.device = torch.device("cuda:0")
         print(f"Initializing InferenceEngine on {self.device}...")
         
         # Define class mapping to match the 17 stages
@@ -41,6 +43,10 @@ class InferenceEngine:
             # 1. Mamba Backbone Integration
             self.model = EmbryoVisionMamba(num_classes=17, embed_dim=192, depth=12)
             
+            # Enforce checkpoint existence (no dummy weights generation)
+            if not os.path.exists(weights_path):
+                raise FileNotFoundError(f"Model checkpoint not found at {weights_path}. Production mode requires real model weights.")
+
             # Load weights
             state_dict = torch.load(weights_path, map_location=self.device)
             # Handle possible dataparallel state dicts

@@ -1,10 +1,15 @@
 # Data Paths
 data:
-  h5_path: "/mnt/d/embryogen4d/data/processed/embryo_volumetric_v3.h5"
-  train_csv: "/mnt/d/embryogen4d/data/processed/split_train.csv"
-  val_csv: "/mnt/d/embryogen4d/data/processed/split_val.csv"
-  log_dir: "/mnt/d/embryogen4d/logs/tensorboard"
-  checkpoint_dir: "/mnt/d/embryogen4d/models/checkpoints"
+  h5_path: "D:/mnt/d/embryogen4d/data/processed/embryo_volumetric_v3.h5"
+  train_csv: "D:/mnt/d/embryogen4d/data/processed/split_train.csv"
+  val_csv: "D:/mnt/d/embryogen4d/data/processed/split_val.csv"
+  log_dir: "D:/mnt/d/embryogen4d/logs/tensorboard"
+  checkpoint_dir: "D:/mnt/d/embryogen4d/models/checkpoints"
+
+# Backend Settings
+backend:
+  weights_path: "D:/mnt/d/embryogen4d/models/checkpoints/best_model.pth"
+  results_log: "D:/mnt/d/embryogen4d/results.jsonl"
 
 # Training Hyperparameters
 train:

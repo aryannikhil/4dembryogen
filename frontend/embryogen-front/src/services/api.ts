@@ -87,9 +87,11 @@ export const predictEmbryoFrame = async (
   }
 
   const data: MambaPredictionResponse = await response.json();
-  // Guarantee optical_flow_magnitude is a number even if backend is old
-  if (typeof data.optical_flow_magnitude !== 'number') {
-    data.optical_flow_magnitude = 0;
+
+  // Strict check: validate prediction integrity and reject invalid/incomplete data in production
+  const anomaly = validatePredictionIntegrity(data);
+  if (anomaly) {
+    throw new Error(`INTEGRITY_VIOLATION: Backend response failed integrity check with code: ${anomaly}`);
   }
   return data;
 };
