@@ -30,8 +30,8 @@ except Exception as e:
     config = {}
 
 # ── Paths from Config ──────────────────────────────────────────────────────
-RESULTS_LOG = Path(config.get("backend", {}).get("results_log", "D:/mnt/d/embryogen4d/results.jsonl"))
-WEIGHTS_PATH = config.get("backend", {}).get("weights_path", "D:/mnt/d/embryogen4d/models/checkpoints/best_model.pth")
+RESULTS_LOG = Path(config.get("backend", {}).get("results_log", "D:/4dembryogen/results.jsonl"))
+WEIGHTS_PATH = config.get("backend", {}).get("weights_path", "D:/4dembryogen/models/checkpoints/best_model.pth")
 
 app = FastAPI(title="Embryogen Vision Mamba 4D Inference API")
 

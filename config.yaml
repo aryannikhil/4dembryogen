@@ -1,15 +1,15 @@
 # Data Paths
 data:
-  h5_path: "D:/mnt/d/embryogen4d/data/processed/embryo_volumetric_v3.h5"
-  train_csv: "D:/mnt/d/embryogen4d/data/processed/split_train.csv"
-  val_csv: "D:/mnt/d/embryogen4d/data/processed/split_val.csv"
-  log_dir: "D:/mnt/d/embryogen4d/logs/tensorboard"
-  checkpoint_dir: "D:/mnt/d/embryogen4d/models/checkpoints"
+  h5_path: "D:/4dembryogen/data/processed/embryo_volumetric_v3.h5"
+  train_csv: "D:/4dembryogen/data/processed/split_train.csv"
+  val_csv: "D:/4dembryogen/data/processed/split_val.csv"
+  log_dir: "D:/4dembryogen/logs/tensorboard"
+  checkpoint_dir: "D:/4dembryogen/models/checkpoints"
 
 # Backend Settings
 backend:
-  weights_path: "D:/mnt/d/embryogen4d/models/checkpoints/best_model.pth"
-  results_log: "D:/mnt/d/embryogen4d/results.jsonl"
+  weights_path: "D:/4dembryogen/models/checkpoints/best_model.pth"
+  results_log: "D:/4dembryogen/results.jsonl"
 
 # Training Hyperparameters
 train:
@@ -29,3 +29,16 @@ model:
 
 # Execution Settings
 device: "cuda"
+
+# Quantum ML Settings
+quantum:
+  n_pca_components: 8              # Number of PCA components (= qubits for VQC)
+  vqc_layers: 3                    # StronglyEntanglingLayers depth
+  vqc_epochs: 50                   # VQC training iterations
+  vqc_lr: 0.01                     # VQC learning rate
+  vqc_batch_size: 32               # VQC mini-batch size
+  qsvm_kernel: "zz"                # Quantum kernel type (zz-feature map)
+  abnormal_stages: ["tDiscard"]    # Stages considered abnormal (binary label = 1)
+  abnormal_threshold: 0.5          # Confidence threshold for abnormal flag
+  results_dir: "D:/4dembryogen/quantum_results"
+  features_path: "D:/4dembryogen/quantum_results/embeddings.npz"

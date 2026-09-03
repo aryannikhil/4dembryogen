@@ -7,7 +7,7 @@ import os
 # =======================
 # CONFIGURATION
 # =======================
-HDF5_PATH = "/mnt/d/embryogen4d/data/processed/embryo_volumetric_v3.h5"
+HDF5_PATH = "D:/4dembryogen/data/processed/embryo_volumetric_v3.h5"
 OUTPUT_DIR = "verification_samples"
 
 def verify_quality(num_samples=10):

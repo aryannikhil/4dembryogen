@@ -15,6 +15,13 @@ export interface MambaPredictionResponse {
   all_probabilities: Record<string, number>;
   optical_flow_magnitude: number; // L2 norm of motion map; always present
   latency_ms?: number;
+  // Quantum abnormality prediction (present only when quantum models are trained)
+  quantum_abnormality?: {
+    prediction: 'normal' | 'abnormal';
+    confidence: number;
+    model: string;
+    n_qubits: number;
+  };
 }
 
 /**

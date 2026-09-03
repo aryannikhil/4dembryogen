@@ -19,9 +19,9 @@ from src.models.vision_mamba import EmbryoVisionMamba
 def evaluate():
     # 1. Configuration - Matching your D: drive paths
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    h5_path = "/mnt/d/embryogen4d/data/processed/embryo_volumetric_v3.h5"
-    test_csv = "/mnt/d/embryogen4d/data/processed/split_test.csv"
-    checkpoint_path = "/mnt/d/embryogen4d/models/checkpoints/best_model.pth"
+    h5_path = "D:/4dembryogen/data/processed/embryo_volumetric_v3.h5"
+    test_csv = "D:/4dembryogen/data/processed/split_test.csv"
+    checkpoint_path = "D:/4dembryogen/models/checkpoints/best_model.pth"
     
     # 2. Dataset Initialization
     test_ds = EmbryoDataset(h5_path, test_csv)

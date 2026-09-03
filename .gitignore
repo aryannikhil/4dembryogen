@@ -13,6 +13,7 @@ __pycache__/
 .venv/
 venv/
 .venv4degen/
+.venv_win/
 env/
 .venvweb/
 
@@ -65,6 +66,7 @@ checkpoints/
 outputs/
 artifacts/
 results/
+quantum_results/
 
 # =========================
 # Data (CRITICAL)
